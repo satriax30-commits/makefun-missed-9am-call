@@ -23,7 +23,7 @@ import { mkdirSync, writeFileSync } from "node:fs";
 const line =
   "Sorry I missed the call — I let the plumber in and held his torch for 45 minutes in Mrs. Hart's flat.";
 
-const outDir = process.env.MAKEFUN_OUTPUT_DIR || "/output";
+const outDir = process.argv[2] || process.env.MAKEFUN_OUTPUT_DIR || "/output";
 mkdirSync(outDir, { recursive: true });
 writeFileSync(`${outDir}/entry.txt`, line + "\n", "utf8");
 console.log(line);
